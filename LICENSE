@@ -5,7 +5,7 @@ Copyright (c) 2026 Lemmatizer. All rights reserved.
 
 1. DEFINITIONS
 "Software" refers to the source code, user interface designs, assets, documentation, and compiled binaries contained within this repository.
-"Copyright Holder" refers to Lemmatizer on GitHub.
+"Copyright Holder" refers to Lemmatizer on GitHub (https://github.com/Lemmatizer).
 "Authorized Domains" refers exclusively to:
   - nfc.aiue.se
   - any other domain for which the Copyright Holder has granted explicit, prior written permission.
@@ -22,7 +22,7 @@ You are strictly prohibited from performing any of the following actions without
 4. ATTRIBUTION AND CREDITS
 In any fork, modification, or permitted distribution of this Software, you MUST:
   a. Keep all copyright notices, author attributions, and license text intact.
-  b. Include prominent, visible credit to the original author (Lemmatizer) in any user-facing interface, documentation, and README files, with a direct link back to the original GitHub repository.
+  b. Include prominent, visible credit to the original author (Lemmatizer on GitHub: https://github.com/Lemmatizer) in any user-facing interface, documentation, and README files, with a direct link back to the original GitHub repository.
 
 5. TERMINATION
 This license terminates automatically if you breach any of its terms. Upon termination, you must cease all use and destroy all copies of the Software in your possession.
