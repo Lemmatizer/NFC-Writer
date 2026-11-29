@@ -44,7 +44,7 @@ export default function DocumentationView() {
           </div>
 
           <a
-            href="https://github.com/SouumG/NFC-Writer"
+            href="https://github.com/Lemmatizer/NFC-Writer"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-blue-500/20 transition-all cursor-pointer hover:shadow-blue-500/30 active:scale-95 whitespace-nowrap"

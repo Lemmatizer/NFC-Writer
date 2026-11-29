@@ -106,7 +106,7 @@ export default function AboutView() {
                       <li>Zero server data, zero external database dependencies, zero API keys, and 100% browser-local execution.</li>
                       <li>Native W3C Web NFC scanner and encoder supporting 12 NDEF record types.</li>
                       <li>Spec-compliant binary WPS TLV compilation for native Android tap-to-connect prompts and WPA3 Personal (SAE) security support.</li>
-                      <li>Strict domain restriction authorizing exclusively nfc.aiue.se and www.nfc.aiue.se under SouumG proprietary license.</li>
+                      <li>Strict domain restriction authorizing exclusively nfc.aiue.se and www.nfc.aiue.se under Lemmatizer proprietary license.</li>
                     </ul>
                   </div>
                   <div className="space-y-1">
@@ -151,8 +151,8 @@ export default function AboutView() {
                       <span className="text-[10px] text-gray-400 font-bold uppercase">• Proprietary License &amp; Attribution</span>
                     </div>
                     <ul className="list-disc pl-4 text-gray-400 text-[11px] space-y-0.5 leading-relaxed">
-                      <li>Created custom domain-restricted legal framework under author's official GitHub username SouumG.</li>
-                      <li>Replaced all occurrences of author's real name with official GitHub username SouumG across all modules.</li>
+                      <li>Created custom domain-restricted legal framework under author's official GitHub username Lemmatizer.</li>
+                      <li>Replaced all occurrences of author's real name with official GitHub username Lemmatizer across all modules.</li>
                     </ul>
                   </div>
 

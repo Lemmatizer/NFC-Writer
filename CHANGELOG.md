@@ -50,7 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **History Log Streams**: Sandboxed LocalStorage caches tracking scanned/written transactions with CSV/JSON exporters.
 - **Web Utilities**: Dynamic client-side QR Code compiler canvas, Base64 codecs, and JSON validator beautifiers.
 - **Progressive Web App (PWA)**: Custom `manifest.json`, registered cache-first `/sw.js` Service Worker, responsive vector shortcuts, and offline-first PWA caching.
-- **Proprietary & Domain-Restricted License**: Source-available and domain-restricted legal framework under author SouumG.
+- **Proprietary & Domain-Restricted License**: Source-available and domain-restricted legal framework under author Lemmatizer.
 - **WPA3 & Binary WPS Wi-Fi Payloads**: WPS TLV big-endian binary compilation for native tap-to-connect prompts on Android devices and WPA3 Personal (SAE) security support.
 
 ### Changed
@@ -86,10 +86,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.1.14] - 2026-07-14
 
 ### Added
-- **Proprietary & Domain-Restricted License**: Created custom `LICENSE` file under author's official GitHub username **SouumG**.
+- **Proprietary & Domain-Restricted License**: Created custom `LICENSE` file under author's official GitHub username **Lemmatizer**.
 
 ### Changed
-- **Attribution Brand Update**: Replaced all occurrences of author's real name with official GitHub username **SouumG** across all app modules.
+- **Attribution Brand Update**: Replaced all occurrences of author's real name with official GitHub username **Lemmatizer** across all app modules.
 
 ## [1.1.13] - 2026-07-14
 

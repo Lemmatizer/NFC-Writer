@@ -87,7 +87,7 @@ NFC Writer is designed with a strict zero-trust privacy model:
 
 This software is released under a proprietary **Source-Available & Domain-Restricted License**.
 
-- **Copyright:** Copyright (c) 2026 SouumG. All rights reserved.
+- **Copyright:** Copyright (c) 2026 Lemmatizer. All rights reserved.
 - **Viewing and Local Use:** You are free to view, download, fork, and run the source code locally for personal, educational, or evaluation purposes.
 - **Hosting Restriction:** Public hosting, deployment, or mirroring of this application on any public domain other than `nfc.aiue.se` or `www.nfc.aiue.se` is prohibited unless prior explicit written permission is granted by the copyright holder.
-- **Attribution:** Any fork, permitted distribution, or derivative work must preserve all copyright notices, author attributions, and direct links back to the original author **SouumG** on GitHub.
+- **Attribution:** Any fork, permitted distribution, or derivative work must preserve all copyright notices, author attributions, and direct links back to the original author **Lemmatizer** on GitHub.
