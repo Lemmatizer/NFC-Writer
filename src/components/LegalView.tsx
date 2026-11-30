@@ -99,8 +99,8 @@ export default function LegalView() {
               </div>
 
               <div className="space-y-1">
-                <h4 className="font-bold text-gray-200">3. Modification & Open Deployment</h4>
-                <p>As a browser-only client-side utility, users can export, zip, or copy the static files to configure their own custom instances. Redepoyments are permitted as long as all appropriate copyright attributes are kept intact.</p>
+                <h4 className="font-bold text-gray-200">3. Modification &amp; Local Use</h4>
+                <p>Users may view, clone, fork, modify, and run the Software locally for personal, educational, evaluative, or development purposes, provided it remains strictly local and non-public. Public hosting, deployment, mirroring on unauthorized domains, or commercial use is prohibited without prior written permission from Lemmatizer, and all copyright notices and attribution (<a href="https://github.com/Lemmatizer/NFC-Writer" target="_blank" rel="noreferrer" className="text-blue-400 hover:underline">github.com/Lemmatizer/NFC-Writer</a>) must be kept intact.</p>
               </div>
             </div>
           </div>
