@@ -229,7 +229,7 @@ export default function ToolsView({ report, onRefreshDiagnostics, onShowToast }:
                 <div>
                   <h4 className="font-bold text-xs text-gray-200">Web NFC API availability</h4>
                   <p className="text-[11px] text-gray-400 mt-0.5 leading-relaxed">
-                    {report.webNfcSupported ? 'Browser context includes window.NDEFReader.' : 'No window.NDEFReader support. Android Chrome or Opera is required.'}
+                    {report.webNfcSupported ? 'Browser context includes window.NDEFReader.' : 'No window.NDEFReader support. Android Chrome, Edge, or Opera is required.'}
                   </p>
                 </div>
               </div>

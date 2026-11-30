@@ -127,7 +127,7 @@ export default function DocumentationView() {
             <h4 className="font-bold text-xs text-gray-100 uppercase tracking-wide">Lock NFC Tags</h4>
           </div>
           <p className="text-xs text-gray-400 leading-relaxed">
-            Permanent locking turns a writable tag into a read-only tag. Please note that permanent locks are irreversible and are highly hardware-dependent; lock commands are often handled directly via native Android/iOS developer toolsets.
+            Permanent locking turns a writable tag into a read-only tag using NDEF <code className="text-blue-300 font-mono">makeReadOnly()</code>. Please note that permanent locks are irreversible and hardware-dependent; once fused, the tag can no longer be modified or erased.
           </p>
         </div>
 

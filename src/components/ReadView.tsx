@@ -323,7 +323,7 @@ export default function ReadView({ report, onAddHistory, onShowToast, settings }
             <h3 className="font-semibold text-xs text-red-200">Hardware Compatibility Alert: NFC Not Available</h3>
           </div>
           <p className="text-[11px] text-gray-400 leading-relaxed">
-            Contactless scanning is restricted or unsupported in this browser environment. Direct physical Web NFC access is only available on compatible mobile devices (e.g. Android using Google Chrome) over secure HTTPS, operating outside of sandboxed frames.
+            Contactless scanning is restricted or unsupported in this browser environment. Direct physical Web NFC access is only available on compatible mobile devices (e.g. Android using Chrome, Edge, or Opera) over secure HTTPS, operating outside of sandboxed frames.
           </p>
         </div>
       )}

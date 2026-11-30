@@ -382,7 +382,7 @@ export default function WriteView({
     if (!('NDEFReader' in window) || isIframe) {
       const msg = isIframe
         ? "Physical Web NFC is restricted inside preview iframes. Please open the app in a NEW TAB to program tags."
-        : "Web NFC is not supported or disabled on this system. Direct physical Web NFC access is only available on compatible mobile devices (e.g. Android using Google Chrome) over secure HTTPS, operating outside of sandboxed frames.";
+        : "Web NFC is not supported or disabled on this system. Direct physical Web NFC access is only available on compatible mobile devices (e.g. Android using Chrome, Edge, or Opera) over secure HTTPS, operating outside of sandboxed frames.";
       setWriteError(msg);
       setWriteResult('failed');
       setWriteLogs(prev => [...prev, `Hardware access denied: ${msg}`]);
@@ -749,7 +749,7 @@ export default function WriteView({
             <h3 className="font-semibold text-xs text-red-200">Hardware Compatibility Alert: NFC Not Available</h3>
           </div>
           <p className="text-[11px] text-gray-400 leading-relaxed">
-            Contactless writing/erasing is restricted or unsupported in this browser environment. Direct physical Web NFC access is only available on compatible mobile devices (e.g. Android using Google Chrome) over secure HTTPS, operating outside of sandboxed frames.
+            Contactless writing/erasing is restricted or unsupported in this browser environment. Direct physical Web NFC access is only available on compatible mobile devices (e.g. Android using Chrome, Edge, or Opera) over secure HTTPS, operating outside of sandboxed frames.
           </p>
         </div>
       )}

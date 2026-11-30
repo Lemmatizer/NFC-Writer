@@ -16,15 +16,15 @@ export default function HelpView() {
     },
     {
       q: "Which browsers and devices support NFC Writer?",
-      a: "Web NFC is fully active on Google Chrome and Opera browsers running on Android mobile devices (with NFC hardware enabled). iPhones and desktop browsers do not expose direct NFC hardware channels to standard web browsers yet. However, on unsupported devices, you can still formulate configurations, design payload templates, and use our developer tools, converters, or codecs."
+      a: "Web NFC is active on Google Chrome, Microsoft Edge, and Opera browsers running on Android mobile devices (with NFC hardware enabled). iPhones and desktop browsers do not expose direct NFC hardware channels to standard web browsers yet. However, on unsupported devices, you can still formulate configurations, design payload templates, and use our developer tools, converters, or codecs."
     },
     {
       q: "What is the difference between NTAG213, NTAG215, and NTAG216?",
-      a: "These are standard high frequency NFC chip models manufactured by NXP. The primary differentiator is memory register storage capacity: NTAG213 holds 144 bytes (137 bytes writable), NTAG215 holds 540 bytes (504 bytes writable, popular for Amiibo emulations), and NTAG216 holds 924 bytes (888 bytes writable, ideal for large vCard contact profiles)."
+      a: "These are standard high frequency NFC chip models manufactured by NXP. The primary differentiator is memory register storage capacity: NTAG213 holds 180 bytes (144 bytes writable), NTAG215 holds 540 bytes (504 bytes writable, popular for Amiibo emulations), and NTAG216 holds 924 bytes (888 bytes writable, ideal for large vCard contact profiles)."
     },
     {
       q: "Can I lock an NFC tag to be read-only?",
-      a: "Yes, physical NFC tags support memory locking bits. Once locked, a tag can never be rewritten or formatted. Our web applet accesses native read/write sectors, but avoids irreversible tag-locking features to prevent users from accidentally bricking their expensive tags."
+      a: "Yes, physical NFC tags support memory locking bits. Once locked via NDEF makeReadOnly(), a tag can never be rewritten, formatted, or erased again. NFC Writer supports permanent locking inside the Write terminal with explicit confirmation warnings, though use it carefully since locking is irreversible."
     },
     {
       q: "How do I configure automation triggers (Tasker, MacroDroid)?",

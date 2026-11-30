@@ -1,6 +1,8 @@
 # NFC Writer — Contactless NDEF Developer Suite Pro (v1.1.21)
 
-**Official Website:** [https://nfc.aiue.se/](https://nfc.aiue.se/) · **Repository:** [Lemmatizer/NFC-Writer](https://github.com/Lemmatizer/NFC-Writer) · **License:** [Source-Available](./LICENSE)
+- **Official Website:** [https://nfc.aiue.se/](https://nfc.aiue.se/)
+- **Repository:** [Lemmatizer/NFC-Writer](https://github.com/Lemmatizer/NFC-Writer)
+- **License:** [Source-Available](./LICENSE)
 
 NFC Writer is a production-grade, highly optimized Progressive Web Application (PWA) designed for scanning, programming, formatting, and analyzing Near Field Communication (NFC) RFID transponders operating under the High-Frequency (HF) 13.56 MHz band.
 
@@ -31,7 +33,7 @@ NFC Writer implements and documents the maximum bounds of web-accessible RFID ca
 3. **Overwrite NFC Tags:** Allows modifying or completely replacing old NDEF structures on physical tags, provided the sector blocks have not been set to permanent read-only status.
 4. **Erase NFC Tags:** Simulates and executes standard tag clearing by overwriting active memory sectors with a clean, empty text record to safely wipe old data blocks.
 5. **Format NFC Tags:** Establishes a clean, initialized NDEF container registry on raw, unformatted, or corrupted transponders to prepare them for future writes.
-6. **Lock NFC Tags (Read-Only):** Explains hardware locking constraints. Permanent, irreversible write-protection is highly hardware-dependent and generally managed via native OS-level toolsets.
+6. **Lock NFC Tags (Read-Only):** Supports irreversible read-only NDEF tag locking via `makeReadOnly()` with explicit destructive-action warnings, subject to physical tag hardware support.
 7. **Multi-Record Tag Support:** Allows reading, writing, and parsing multiple distinct payloads (e.g., a Wi-Fi setup, a GPS coordinate, and a vCard business card) on a single physical tag.
 8. **NFC Trigger Actions:** Automatically triggers native smartphone actions on contact (e.g., instantly dialing a number, launching maps coordinates, or opening a website).
 9. **Secure Sandbox Protection:** Fully adheres to W3C privacy guidelines, requiring active browser tab visibility and deliberate user gestures (buttons/modals) to arm the transceiver.

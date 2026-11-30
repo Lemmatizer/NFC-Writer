@@ -154,7 +154,7 @@ export default function HomeView({
                 <Chrome className="w-4 h-4 text-gray-500" />
                 <span className="text-gray-300">Browser Environment</span>
               </div>
-              <span className={`font-semibold ${report.isChrome ? 'text-emerald-400' : 'text-amber-400'}`}>
+              <span className={`font-semibold ${(report.isChrome || report.browserName === 'Edge' || report.browserName === 'Opera') ? 'text-emerald-400' : 'text-amber-400'}`}>
                 {report.browserName || 'Unknown'}
               </span>
             </div>

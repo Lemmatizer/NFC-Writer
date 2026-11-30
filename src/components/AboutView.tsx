@@ -28,7 +28,7 @@ export default function AboutView() {
             <h3 className="font-bold text-sm text-gray-200">Contactless Engineering Built Client-Side</h3>
             <div className="text-xs text-gray-400 leading-relaxed space-y-3 select-text">
               <p>
-                NFC Writer (v1.1.21) is a robust, full-stack client-side Progressive Web Application designed for programming, scanning, parsing, and diagnosing high-frequency RFID/NFC chips. Built entirely in React and styled with a glassmorphism theme, this applet operates 100% locally on your browser.
+                NFC Writer (v1.1.21) is a robust, 100% client-side Progressive Web Application designed for programming, scanning, parsing, and diagnosing high-frequency RFID/NFC chips. Built entirely in React and styled with a glassmorphism theme, this applet operates completely locally on your browser.
               </p>
               <p>
                 By avoiding backend databases, your personal Wi-Fi configurations, phone lines, coordinates, or vCard details are never uploaded or synced to external servers, guaranteeing maximum privacy and cryptographic security.
@@ -56,15 +56,15 @@ export default function AboutView() {
               <div className="space-y-2 bg-blue-500/5 border border-blue-500/20 p-4 rounded-lg">
                 <div className="flex items-center gap-2 pb-1 border-b border-blue-500/10">
                   <span className="font-bold text-xs text-blue-400 bg-blue-500/10 px-2.5 py-0.5 rounded border border-blue-500/30">v1.1.21</span>
-                  <span className="text-xs text-gray-200 font-bold uppercase">• Hardware Fixes, Real QR Generator, License Refinement &amp; Stability</span>
+                  <span className="text-xs text-gray-200 font-bold uppercase">• Hardware Fixes, Real QR Generator, Docs &amp; License Polish</span>
                 </div>
                 <ul className="list-disc pl-5 text-gray-300 text-[11px] space-y-1.5 leading-relaxed pt-1">
-                  <li><strong>Scannable QR Code &amp; Chip Specs:</strong> Upgraded ToolsView to render genuine scannable QR codes via the qrcode library and corrected NTAG213 capacity specs (180 Bytes total / 144 Bytes usable).</li>
+                  <li><strong>Scannable QR Code &amp; Chip Specs:</strong> Upgraded ToolsView to render genuine scannable QR codes via the qrcode library and aligned NTAG213 capacity specs (180 Bytes total / 144 Bytes writable) across ToolsView and HelpView.</li>
                   <li><strong>Real Write Verification &amp; Calendar Fixes:</strong> Implemented best-effort Web NFC read-back verification, normalized RFC 5545 iCalendar timestamps, and preserved all text, Wi-Fi, local, and external fields in custom templates.</li>
                   <li><strong>Memory, Haptics &amp; In-App Modals:</strong> Added Object URL revocation cleanup in ReadView, respected vibrationFeedback settings on reads and writes, and replaced browser alert/confirm prompts with in-app modals.</li>
-                  <li><strong>Browser Detection &amp; History Filters:</strong> Added Opera and Edge Android Web NFC support detection, Format/Lock history filters, and fixed UI copy typos.</li>
-                  <li><strong>Attribution, License &amp; Legal Alignment:</strong> Standardized attribution to Lemmatizer with GitHub links, reformatted LICENSE to 80 columns with clarified local modification/hosting rights, and aligned LegalView terms.</li>
-                  <li><strong>Synchronized Release Footprint:</strong> Version synchronized to v1.1.21 across package.json, metadata.json, service worker cache, manifest, README.md, CHANGELOG.md, and all UI views.</li>
+                  <li><strong>Browser Detection &amp; History Filters:</strong> Added Opera and Edge Android Web NFC support detection across diagnostics, HomeView, CompatibilityBanner, HelpView, ToolsView, ReadView, and WriteView, plus Format/Lock history filters and UI copy fixes.</li>
+                  <li><strong>Attribution, License &amp; Docs Alignment:</strong> Standardized attribution to Lemmatizer with GitHub links, reformatted LICENSE and README top metadata cleanly, updated tag-locking docs for makeReadOnly(), removed residual AI/server-side lockfile artifacts and wording, and aligned LegalView terms and sitemap timestamps.</li>
+                  <li><strong>Synchronized Release Footprint:</strong> Version synchronized to v1.1.21 across package.json, package-lock.json, metadata.json, service worker cache, manifest, README.md, CHANGELOG.md, and all UI views.</li>
                 </ul>
               </div>
 
