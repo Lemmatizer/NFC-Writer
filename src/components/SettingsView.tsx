@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   Settings, 
   Moon, 
@@ -11,7 +11,8 @@ import {
   Info,
   Download,
   AlertTriangle,
-  FileText
+  FileText,
+  X
 } from 'lucide-react';
 import { NFCSettings } from '../types';
 
@@ -35,6 +36,7 @@ export default function SettingsView({
   onUpdateSettings, 
   onResetAllData 
 }: SettingsViewProps) {
+  const [confirmReset, setConfirmReset] = useState(false);
 
   return (
     <div className="space-y-6">
@@ -263,11 +265,7 @@ export default function SettingsView({
 
             <button
               type="button"
-              onClick={() => {
-                if (confirm("DANGER: This will permanently wipe all history activity log files and user custom templates from LocalStorage. Are you absolutely certain you want to reset?")) {
-                  onResetAllData();
-                }
-              }}
+              onClick={() => setConfirmReset(true)}
               className="w-full py-2 bg-red-950/20 hover:bg-red-950/40 border border-red-500/20 hover:border-red-500/30 text-[10px] font-bold text-red-400 rounded-lg transition-colors cursor-pointer flex items-center justify-center gap-1.5"
             >
               <Trash2 className="w-3.5 h-3.5" /> Wipe Local Cache memory
@@ -276,6 +274,48 @@ export default function SettingsView({
 
         </div>
       </div>
+
+      {/* Confirm Wipe Local Data Modal */}
+      {confirmReset && (
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-gray-950 border border-red-500/20 rounded-2xl p-6 shadow-2xl space-y-4">
+            <div className="flex justify-between items-start pb-2 border-b border-gray-800">
+              <h3 className="text-sm font-bold text-red-400 flex items-center gap-2">
+                <AlertTriangle className="w-4 h-4" /> Wipe Local Cache Memory
+              </h3>
+              <button
+                type="button"
+                onClick={() => setConfirmReset(false)}
+                className="p-1 hover:bg-gray-800 rounded text-gray-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-xs text-gray-300 leading-relaxed">
+              This will permanently wipe all activity log files, preferences, and custom templates from LocalStorage. This action cannot be undone.
+            </p>
+            <div className="flex gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => setConfirmReset(false)}
+                className="w-1/2 py-2 bg-gray-900 hover:bg-gray-800 border border-gray-800 text-xs font-semibold text-gray-300 rounded-lg cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirmReset(false);
+                  onResetAllData();
+                }}
+                className="w-1/2 py-2 bg-red-600 hover:bg-red-500 text-xs font-semibold text-white rounded-lg cursor-pointer"
+              >
+                Confirm Wipe
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
     </div>
   );

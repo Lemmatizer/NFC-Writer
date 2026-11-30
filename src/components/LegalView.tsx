@@ -70,7 +70,7 @@ export default function LegalView() {
 
               <div className="space-y-1">
                 <h4 className="font-bold text-gray-200">4. Device Hardware Permissions</h4>
-                <p>To scanner NFC tags, the browser will request access to your device's native RFID antenna. This hardware token is only utilized when you trigger "Start Live Scan" or "Program Tag" and is restricted under strict browser sandbox safety standards.</p>
+                <p>To scan NFC tags, the browser will request access to your device's native RFID antenna. This hardware token is only utilized when you trigger "Start Live Scan" or "Program Tag" and is restricted under strict browser sandbox safety standards.</p>
               </div>
             </div>
           </div>
@@ -90,7 +90,7 @@ export default function LegalView() {
             <div className="space-y-3">
               <div className="space-y-1">
                 <h4 className="font-bold text-gray-200">1. Acceptable Tool Usage</h4>
-                <p>This software is built strictly for programming standard high-frequency RFID/NFC tags for personal, corporate, connectivity, educational, or testing purposes. You are forbidden from deploying our tool to clone unauthorized physical security keycards, duplicate protected smart-card signatures, or program malicious payloads onto public public-access NFC markers.</p>
+                <p>This software is built strictly for programming standard high-frequency RFID/NFC tags for personal, corporate, connectivity, educational, or testing purposes. You are forbidden from deploying our tool to clone unauthorized physical security keycards, duplicate protected smart-card signatures, or program malicious payloads onto public-access NFC markers.</p>
               </div>
 
               <div className="space-y-1">

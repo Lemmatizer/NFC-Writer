@@ -304,7 +304,15 @@ export function runCompatibilityCheck(): NFCCompatibilityReport {
   }
 
   // Detect Browser Name & Version
-  if (/chrome|crios/i.test(ua) && !/edge|edg/i.test(ua) && !/opr|opera/i.test(ua)) {
+  if (/opr|opera/i.test(ua)) {
+    browserName = 'Opera';
+    const match = ua.match(/(?:OPR|Opera)\/([0-9.]+)/);
+    if (match) browserVersion = match[1];
+  } else if (/edge|edg/i.test(ua)) {
+    browserName = 'Edge';
+    const match = ua.match(/Edg(?:e)?\/([0-9.]+)/);
+    if (match) browserVersion = match[1];
+  } else if (/chrome|crios/i.test(ua)) {
     browserName = 'Chrome';
     const match = ua.match(/Chrome\/([0-9.]+)/) || ua.match(/CriOS\/([0-9.]+)/);
     if (match) browserVersion = match[1];
@@ -312,18 +320,15 @@ export function runCompatibilityCheck(): NFCCompatibilityReport {
     browserName = 'Firefox';
     const match = ua.match(/Firefox\/([0-9.]+)/) || ua.match(/FxOS\/([0-9.]+)/);
     if (match) browserVersion = match[1];
-  } else if (/safari/i.test(ua) && !/chrome|crios/i.test(ua)) {
+  } else if (/safari/i.test(ua)) {
     browserName = 'Safari';
     const match = ua.match(/Version\/([0-9.]+)/);
-    if (match) browserVersion = match[1];
-  } else if (/edge|edg/i.test(ua)) {
-    browserName = 'Edge';
-    const match = ua.match(/Edg(?:e)?\/([0-9.]+)/);
     if (match) browserVersion = match[1];
   }
 
   const isAndroid = osName === 'Android';
   const isChrome = browserName === 'Chrome';
+  const isSupportedBrowser = isChrome || browserName === 'Edge' || browserName === 'Opera';
   const isHTTPS = window.location.protocol === 'https:';
 
   // Screen metrics
@@ -342,7 +347,7 @@ export function runCompatibilityCheck(): NFCCompatibilityReport {
   } catch (e) {
     isIframe = true;
   }
-  const readyToUse = hasNFC && isSecure && isAndroid && isChrome && !isIframe;
+  const readyToUse = hasNFC && isSecure && isAndroid && isSupportedBrowser && !isIframe;
 
   return {
     webNfcSupported: hasNFC,

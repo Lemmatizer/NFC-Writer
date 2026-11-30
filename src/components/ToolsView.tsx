@@ -19,6 +19,7 @@ import {
   Bookmark,
   Download
 } from 'lucide-react';
+import QRCode from 'qrcode';
 import { NFCCompatibilityReport } from '../types';
 
 interface ToolsViewProps {
@@ -123,78 +124,33 @@ export default function ToolsView({ report, onRefreshDiagnostics, onShowToast }:
     }
   };
 
-  // Dynamically generate simulated high-fidelity QR Code on Canvas
+  // Dynamically generate scannable QR Code on Canvas
   useEffect(() => {
     const canvas = qrCanvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+    const targetText = qrInput.trim() || 'https://nfc.aiue.se/';
 
-    // Clear and draw background
-    ctx.fillStyle = '#030712'; // Slate dark
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Dynamic sizing
-    const size = canvas.width;
-    const padding = 20;
-    const qrSize = size - padding * 2;
-    const cells = 21; // standard Version 1 grid size
-    const cellSize = qrSize / cells;
-
-    // Simple pseudo-random generator seeded by string
-    let seed = 0;
-    for (let i = 0; i < qrInput.length; i++) {
-      seed += qrInput.charCodeAt(i);
-    }
-    const pseudoRandom = (x: number, y: number) => {
-      const val = Math.sin(x * 12.9898 + y * 78.233 + seed) * 43758.5453;
-      return (val - Math.floor(val)) > 0.5;
-    };
-
-    // Helper to draw square blocks
-    const drawBlock = (cx: number, cy: number, w: number, h: number, style: string) => {
-      ctx.fillStyle = style;
-      ctx.fillRect(cx, cy, w, h);
-    };
-
-    // Render Finder Patterns (Three corners of QR code)
-    const drawFinderPattern = (offsetX: number, offsetY: number) => {
-      // Outer 7x7 square
-      drawBlock(offsetX, offsetY, cellSize * 7, cellSize * 7, '#3b82f6'); // Cyber Blue
-      // Inner 5x5 negative spacer
-      drawBlock(offsetX + cellSize, offsetY + cellSize, cellSize * 5, cellSize * 5, '#030712');
-      // Inner 3x3 solid block
-      drawBlock(offsetX + cellSize * 2, offsetY + cellSize * 2, cellSize * 3, cellSize * 3, '#f3f4f6');
-    };
-
-    // Apply padding shift
-    ctx.translate(padding, padding);
-
-    // Draw 3 Finders
-    drawFinderPattern(0, 0); // Top-Left
-    drawFinderPattern((cells - 7) * cellSize, 0); // Top-Right
-    drawFinderPattern(0, (cells - 7) * cellSize); // Bottom-Left
-
-    // Render data matrix modules
-    for (let x = 0; x < cells; x++) {
-      for (let y = 0; y < cells; y++) {
-        // Skip Finder patterns range (Top-Left 8x8, Top-Right 8x8, Bottom-Left 8x8)
-        const inTopLeft = x < 8 && y < 8;
-        const inTopRight = x >= cells - 8 && y < 8;
-        const inBottomLeft = x < 8 && y >= cells - 8;
-
-        if (!inTopLeft && !inTopRight && !inBottomLeft) {
-          if (pseudoRandom(x, y)) {
-            // Draw standard QR cell module
-            drawBlock(x * cellSize, y * cellSize, cellSize - 0.5, cellSize - 0.5, '#60a5fa');
+    QRCode.toCanvas(
+      canvas,
+      targetText,
+      {
+        width: 150,
+        margin: 2,
+        color: {
+          dark: '#60a5fa',
+          light: '#030712'
+        }
+      },
+      (err) => {
+        if (err) {
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.fillStyle = '#030712';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
           }
         }
       }
-    }
-
-    // Reset transform
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-
+    );
   }, [qrInput]);
 
   const copyToClipboard = (text: string) => {
@@ -571,8 +527,8 @@ export default function ToolsView({ report, onRefreshDiagnostics, onShowToast }:
           {[
             {
               chip: 'NTAG213',
-              cap: '144 Bytes',
-              use: '137 Bytes',
+              cap: '180 Bytes',
+              use: '144 Bytes',
               desc: 'Standard light-weight chip for marketing tags, URL links and simple text triggers.',
               reg: '15 character URL length',
               sec: '7-Byte UID'

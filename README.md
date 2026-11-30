@@ -1,4 +1,4 @@
-# NFC Writer — Contactless NDEF Developer Suite Pro (v1.1.20)
+# NFC Writer — Contactless NDEF Developer Suite Pro (v1.1.21)
 
 **Official Website:** [https://nfc.aiue.se/](https://nfc.aiue.se/) · **Repository:** [Lemmatizer/NFC-Writer](https://github.com/Lemmatizer/NFC-Writer) · **License:** [Source-Available](./LICENSE)
 
@@ -48,7 +48,7 @@ The codebase is engineered with high modularity and clean separation of concerns
 | :--- | :--- |
 | `/src/main.tsx` | Application entry point. Registers the PWA Service Worker and automated background updates. |
 | `/src/components/ReadView.tsx` | Real-time Web NFC scanner with hex dumps, record parsing, and telemetry diagnostics. |
-| `/src/components/WriteView.tsx` | Core NDEF programmer offering 11 distinct input types and preset template loading. |
+| `/src/components/WriteView.tsx` | Core NDEF programmer offering 18 NDEF format types and tag operations with preset template loading. |
 | `/src/components/ToolsView.tsx` | Utility toolkit for developers, including QR generation, vCard builders, and codecs. |
 | `/src/components/DocumentationView.tsx` | Centralized developer guide outlining chip architectures, protocol limits, and Web NFC specs. |
 | `/src/data.ts` | Shared constants, utility string generators, and the 20 precompiled NFC templates. |

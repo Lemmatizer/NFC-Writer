@@ -34,8 +34,9 @@ export default function HistoryView({
   const [opFilter, setOpFilter] = useState<string>('All');
   const [statusFilter, setStatusFilter] = useState<string>('All');
   
-  // Modal for displaying details
+  // Modal for displaying details and clear confirmation
   const [activeDetails, setActiveDetails] = useState<NFCHistoryEntry | null>(null);
+  const [confirmClear, setConfirmClear] = useState(false);
 
   // Export progress states
   const [isExportingCSV, setIsExportingCSV] = useState(false);
@@ -164,12 +165,7 @@ export default function HistoryView({
 
             <button
               type="button"
-              onClick={() => {
-                if(confirm("Are you sure you want to purge all local activity history logs permanently? This cannot be undone.")) {
-                  onClearHistory();
-                  onShowToast("Activity logs purged successfully.");
-                }
-              }}
+              onClick={() => setConfirmClear(true)}
               className="flex-1 md:flex-none px-3.5 py-2 bg-red-950/20 hover:bg-red-950/40 border border-red-500/20 hover:border-red-500/30 text-[11px] font-bold text-red-400 rounded-lg cursor-pointer flex items-center justify-center gap-1.5 transition-colors"
             >
               <Trash2 className="w-4 h-4" /> Clear Logs
@@ -200,6 +196,8 @@ export default function HistoryView({
             <option value="All">All Operations</option>
             <option value="Read">Read Operations</option>
             <option value="Write">Write Operations</option>
+            <option value="Format">Format / Erase Operations</option>
+            <option value="Lock">Lock Operations</option>
           </select>
         </div>
 
@@ -346,6 +344,49 @@ export default function HistoryView({
             >
               Dismiss Inspector
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* Confirm Clear Logs Modal */}
+      {confirmClear && (
+        <div className="fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+          <div className="w-full max-w-md bg-gray-950 border border-red-500/20 rounded-2xl p-6 shadow-2xl space-y-4">
+            <div className="flex justify-between items-start pb-2 border-b border-gray-800">
+              <h3 className="text-sm font-bold text-red-400 flex items-center gap-2">
+                <Trash2 className="w-4 h-4" /> Clear Activity Logs
+              </h3>
+              <button
+                type="button"
+                onClick={() => setConfirmClear(false)}
+                className="p-1 hover:bg-gray-800 rounded text-gray-400 hover:text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <p className="text-xs text-gray-300 leading-relaxed">
+              Are you sure you want to purge all local activity history logs permanently? This cannot be undone.
+            </p>
+            <div className="flex gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => setConfirmClear(false)}
+                className="w-1/2 py-2 bg-gray-900 hover:bg-gray-800 border border-gray-800 text-xs font-semibold text-gray-300 rounded-lg cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  onClearHistory();
+                  setConfirmClear(false);
+                  onShowToast("Activity logs purged successfully.");
+                }}
+                className="w-1/2 py-2 bg-red-600 hover:bg-red-500 text-xs font-semibold text-white rounded-lg cursor-pointer"
+              >
+                Purge Logs
+              </button>
+            </div>
           </div>
         </div>
       )}

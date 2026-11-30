@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.21] - 2026-11-29
+
+### Fixed
+- **QR Code Generation (`ToolsView.tsx`)**: Replaced synthetic canvas drawing with real, spec-compliant scannable QR code generation powered by the `qrcode` package, and corrected the NTAG213 inspector specs to 180 Bytes total / 144 Bytes usable.
+- **Write Verification & Calendar Formatting (`WriteView.tsx`)**: Replaced the simulated verification delay with best-effort Web NFC read-back verification via `NDEFReader.scan()`, fixed `formatICalDate` to emit valid `YYYYMMDDTHHMMSSZ` timestamps, and normalized iCalendar timestamps back to `datetime-local` format when loading presets.
+- **Template Save & Preset Fidelity (`WriteView.tsx`)**: Updated `handleSaveAsTemplate` and `loadPresetTemplate` to preserve and restore `textLang`, `textEncoding`, `wifiAuth`, `wifiCrypt`, `localType`/`localPayload`, and `externalType`/`externalPayload`.
+- **Object URL Cleanup & Haptic Settings (`ReadView.tsx`, `WriteView.tsx`)**: Moved embedded image `URL.createObjectURL` handling into a `useEffect` hook with `URL.revokeObjectURL` cleanup on unmount/change, and guarded `navigator.vibrate()` behind the user's `vibrationFeedback` setting.
+- **Dialog & Modal Ergonomics (`App.tsx`, `HistoryView.tsx`, `SettingsView.tsx`)**: Replaced blocking browser `alert()` and `confirm()` calls with in-app confirmation modals and toast notifications.
+- **History Filtering & Browser Detection (`HistoryView.tsx`, `data.ts`, `CompatibilityBanner.tsx`)**: Added `Format / Erase Operations` and `Lock Operations` filters to History, added Android Opera and Edge detection to Web NFC compatibility checks, and fixed minor UI copy typos in `ReadView.tsx` and `LegalView.tsx`.
+
+### Changed
+- **Author Attribution & Repository Links**: Standardized author references to **Lemmatizer** with profile and repository links (`https://github.com/Lemmatizer` and `https://github.com/Lemmatizer/NFC-Writer`) across documentation, licensing, and UI views.
+- **License & Terms Alignment (`LICENSE`, `LegalView.tsx`)**: Reformatted `LICENSE` cleanly to an 80-column layout, clarified local modification and non-public self-hosting permissions in Section 2, narrowed Section 3c branding restrictions, listed `www.nfc.aiue.se` under Authorized Domains, added the repository URL to Section 4b, and aligned `LegalView.tsx` Terms of Service with local non-public usage.
+- **PWA Manifest & Documentation Accuracy (`public/manifest.json`, `README.md`)**: Updated `manifest.json` (`name: "NFC Writer"`, `start_url: "/"`) and updated `README.md` to reflect 18 NDEF format types and tag operations alongside React 19.
+- **Synchronized Release Footprint**: Bumped version to `1.1.21` across `package.json`, `metadata.json`, `public/sw.js`, `README.md`, `CHANGELOG.md`, `src/App.tsx`, `src/components/HomeView.tsx`, and `src/components/AboutView.tsx`.
+
 ## [1.1.20] - 2026-09-26
 
 ### Added

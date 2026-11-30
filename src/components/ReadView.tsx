@@ -35,14 +35,39 @@ export default function ReadView({ report, onAddHistory, onShowToast, settings }
   const [records, setRecords] = useState<any[]>([]);
   const [showRaw, setShowRaw] = useState(false);
   const [scanLogs, setScanLogs] = useState<string[]>([]);
+  const [imageUrls, setImageUrls] = useState<Record<number, string>>({});
   
   const abortControllerRef = useRef<AbortController | null>(null);
   const scanStateRef = useRef(scanState);
+  const settingsRef = useRef(settings);
 
   // Sync state ref
   useEffect(() => {
     scanStateRef.current = scanState;
   }, [scanState]);
+
+  useEffect(() => {
+    settingsRef.current = settings;
+  }, [settings]);
+
+  // Create and revoke object URLs for embedded image payloads
+  useEffect(() => {
+    const urls: Record<number, string> = {};
+    records.forEach((record, index) => {
+      if (record.mediaType && record.mediaType.startsWith('image/') && record.rawData && record.rawData.length > 0) {
+        try {
+          const blob = new Blob([record.rawData], { type: record.mediaType });
+          urls[index] = URL.createObjectURL(blob);
+        } catch (e) {
+          console.error("Failed to generate Object URL for image", e);
+        }
+      }
+    });
+    setImageUrls(urls);
+    return () => {
+      Object.values(urls).forEach((url) => URL.revokeObjectURL(url));
+    };
+  }, [records]);
 
   // Stop scanning
   const stopScanning = (keepState = false) => {
@@ -144,7 +169,7 @@ export default function ReadView({ report, onAddHistory, onShowToast, settings }
           });
 
           // Haptic Feedback / Device Vibration
-          if (navigator.vibrate) {
+          if (settingsRef.current?.vibrationFeedback !== false && navigator.vibrate) {
             navigator.vibrate(200);
           }
 
@@ -401,7 +426,7 @@ export default function ReadView({ report, onAddHistory, onShowToast, settings }
                   className="px-3 py-1.5 bg-gray-900 hover:bg-gray-800 border border-gray-800 text-[10px] rounded-lg font-semibold text-gray-300 flex items-center gap-1.5 cursor-pointer"
                 >
                   {showRaw ? <ToggleRight className="w-4 h-4 text-blue-400" /> : <ToggleLeft className="w-4 h-4 text-gray-500" />}
-                  <span>Hex Raw Hex-Dump</span>
+                  <span>Raw Hex-Dump</span>
                 </button>
                 <button
                   onClick={() => setScanState('idle')}
@@ -434,15 +459,7 @@ export default function ReadView({ report, onAddHistory, onShowToast, settings }
                 } catch(e){}
 
                 let isImage = record.mediaType && record.mediaType.startsWith('image/');
-                let imageUrl = '';
-                if (isImage && record.rawData && record.rawData.length > 0) {
-                  try {
-                    const blob = new Blob([record.rawData], { type: record.mediaType });
-                    imageUrl = URL.createObjectURL(blob);
-                  } catch(e) {
-                    console.error("Failed to generate Object URL for image", e);
-                  }
-                }
+                const imageUrl = isImage ? (imageUrls[index] || '') : '';
 
                 return (
                   <div key={index} className="p-4 bg-gray-900/30 rounded-xl border border-gray-800/80 space-y-3">

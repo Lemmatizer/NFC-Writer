@@ -248,7 +248,15 @@ export default function WriteView({
         const formatICalDate = (iso: string) => {
           if (!iso) return '';
           try {
-            return iso.replace(/[-:]/g, '').split('.')[0] + 'Z';
+            if (/^\d{8}T\d{6}Z$/.test(iso)) return iso;
+            const cleaned = iso.replace(/[-:]/g, '').split('.')[0].replace(/Z$/, '');
+            if (/^\d{8}T\d{4}$/.test(cleaned)) {
+              return cleaned + '00Z';
+            }
+            if (/^\d{8}T\d{6}$/.test(cleaned)) {
+              return cleaned + 'Z';
+            }
+            return cleaned + 'Z';
           } catch (e) {
             return '';
           }
@@ -403,14 +411,51 @@ export default function WriteView({
       setWriteLogs(prev => [...prev, 'Tag recognized.', 'Writing NDEF payload sectors...']);
       
       if (verifyOption && selectedType !== 'lock') {
-        setWriteLogs(prev => [...prev, 'Reading written registers to verify checksum...']);
-        // Simulating verification briefly
-        await new Promise(r => setTimeout(r, 800));
-        setWriteLogs(prev => [...prev, 'Verification completed. Checksum match.']);
+        setWriteLogs(prev => [...prev, 'Reading back tag to verify written NDEF message...']);
+        try {
+          const verifyController = new AbortController();
+          const verifyReader = new (window as any).NDEFReader();
+          const expectedCount = (selectedType === 'erase' || selectedType === 'format') ? 1 : records.length;
+
+          await new Promise<void>((resolve) => {
+            const timeoutId = setTimeout(() => {
+              verifyController.abort();
+              setWriteLogs(prev => [...prev, 'Verification timed out: tag moved out of range before read-back completed.']);
+              resolve();
+            }, 3000);
+
+            verifyReader.onreading = (event: any) => {
+              clearTimeout(timeoutId);
+              const readRecords = event.message?.records || [];
+              if (readRecords.length === expectedCount) {
+                setWriteLogs(prev => [...prev, `Verification passed: confirmed ${readRecords.length} NDEF record(s) on tag.`]);
+              } else {
+                setWriteLogs(prev => [...prev, `Verification notice: read back ${readRecords.length} record(s) (expected ${expectedCount}).`]);
+              }
+              verifyController.abort();
+              resolve();
+            };
+
+            verifyReader.onreadingerror = () => {
+              clearTimeout(timeoutId);
+              setWriteLogs(prev => [...prev, 'Verification skipped: could not read back tag cleanly.']);
+              verifyController.abort();
+              resolve();
+            };
+
+            verifyReader.scan({ signal: verifyController.signal }).catch(() => {
+              clearTimeout(timeoutId);
+              setWriteLogs(prev => [...prev, 'Verification skipped: could not start read-back scan immediately after write.']);
+              resolve();
+            });
+          });
+        } catch {
+          setWriteLogs(prev => [...prev, 'Verification skipped due to hardware read-back interruption.']);
+        }
       }
 
       // Haptic feedback (Vibrate instead of sound)
-      if (navigator.vibrate) {
+      if (settings?.vibrationFeedback !== false && navigator.vibrate) {
         navigator.vibrate(200);
       }
 
@@ -461,7 +506,11 @@ export default function WriteView({
     const payloadObj: NFCTemplate['payload'] = {};
 
     switch (selectedType) {
-      case 'text': payloadObj.text = textVal; break;
+      case 'text':
+        payloadObj.text = textVal;
+        payloadObj.textLang = textLang;
+        payloadObj.textEncoding = textEncoding;
+        break;
       case 'url': payloadObj.url = urlPrefix + urlVal; break;
       case 'phone': payloadObj.phoneNumber = phoneVal; break;
       case 'email':
@@ -485,6 +534,8 @@ export default function WriteView({
         payloadObj.wifiSsid = wifiSsid;
         payloadObj.wifiPassword = wifiPass;
         payloadObj.wifiEncryption = wifiEnc;
+        payloadObj.wifiAuth = wifiAuth;
+        payloadObj.wifiCrypt = wifiCrypt;
         payloadObj.wifiHidden = wifiHidden;
         break;
       case 'calendar':
@@ -503,6 +554,14 @@ export default function WriteView({
       case 'mime':
         payloadObj.mimeType = mimeType;
         payloadObj.mimeData = mimeData;
+        break;
+      case 'local':
+        payloadObj.localType = localType;
+        payloadObj.localPayload = localPayload;
+        break;
+      case 'external':
+        payloadObj.externalType = externalType;
+        payloadObj.externalPayload = externalPayload;
         break;
       case 'custom':
         payloadObj.customType = customType;
@@ -532,8 +591,17 @@ export default function WriteView({
   // Fast-fill inputs from a user template or preset
   const loadPresetTemplate = (tmpl: NFCTemplate) => {
     setSelectedType(tmpl.type);
+
+    const toDateTimeLocal = (val: string) => {
+      if (!val) return '';
+      const m = val.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})/);
+      if (m) return `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}`;
+      return val;
+    };
     
     if (tmpl.payload.text) setTextVal(tmpl.payload.text);
+    if (tmpl.payload.textLang) setTextLang(tmpl.payload.textLang);
+    if (tmpl.payload.textEncoding) setTextEncoding(tmpl.payload.textEncoding);
     if (tmpl.payload.url) {
       if (tmpl.payload.url.startsWith('https://')) {
         setUrlPrefix('https://');
@@ -567,12 +635,14 @@ export default function WriteView({
       setWifiSsid(tmpl.payload.wifiSsid);
       setWifiPass(tmpl.payload.wifiPassword || '');
       setWifiEnc(tmpl.payload.wifiEncryption || 'WPA');
+      if (tmpl.payload.wifiAuth) setWifiAuth(tmpl.payload.wifiAuth);
+      if (tmpl.payload.wifiCrypt) setWifiCrypt(tmpl.payload.wifiCrypt);
       setWifiHidden(tmpl.payload.wifiHidden || false);
     }
     if (tmpl.payload.calendarTitle) {
       setCalTitle(tmpl.payload.calendarTitle);
-      setCalStart(tmpl.payload.calendarStart || '');
-      setCalEnd(tmpl.payload.calendarEnd || '');
+      setCalStart(toDateTimeLocal(tmpl.payload.calendarStart || ''));
+      setCalEnd(toDateTimeLocal(tmpl.payload.calendarEnd || ''));
       setCalLoc(tmpl.payload.calendarLocation || '');
       setCalDesc(tmpl.payload.calendarDesc || '');
     }
@@ -585,6 +655,14 @@ export default function WriteView({
     if (tmpl.payload.mimeType) {
       setMimeType(tmpl.payload.mimeType);
       setMimeData(tmpl.payload.mimeData || '');
+    }
+    if (tmpl.payload.localType) {
+      setLocalType(tmpl.payload.localType);
+      setLocalPayload(tmpl.payload.localPayload || '');
+    }
+    if (tmpl.payload.externalType) {
+      setExternalType(tmpl.payload.externalType);
+      setExternalPayload(tmpl.payload.externalPayload || '');
     }
     if (tmpl.payload.customType) {
       setCustomType(tmpl.payload.customType);

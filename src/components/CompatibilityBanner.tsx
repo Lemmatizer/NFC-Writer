@@ -41,7 +41,7 @@ export default function CompatibilityBanner({ report, onNavigateToTools }: Compa
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Context: {report.secureContext ? 'Secure (HTTPS)' : 'Insecure (HTTP)'}</span>
             </div>
-            <div className={`p-2 rounded-lg flex items-center gap-2 ${report.isAndroid && report.isChrome ? 'bg-emerald-950/20 text-emerald-400 border border-emerald-500/10' : 'bg-amber-950/20 text-amber-400 border border-amber-500/10'}`}>
+            <div className={`p-2 rounded-lg flex items-center gap-2 ${report.isAndroid && (report.isChrome || report.browserName === 'Edge' || report.browserName === 'Opera') ? 'bg-emerald-950/20 text-emerald-400 border border-emerald-500/10' : 'bg-amber-950/20 text-amber-400 border border-amber-500/10'}`}>
               <Chrome className="w-3.5 h-3.5" />
               <span>Environment: {report.browserName} on {report.osName}</span>
             </div>
@@ -55,7 +55,7 @@ export default function CompatibilityBanner({ report, onNavigateToTools }: Compa
               <span className="font-medium text-amber-300">Quick Fix:</span> {report.isIframe ? (
                 <span>Web NFC is blocked inside iframe sandboxes. Open the app directly in a <strong className="text-white">New Tab</strong> to activate NFC features.</span>
               ) : (
-                <span>Use <strong className="text-white">Chrome Browser</strong> on an <strong className="text-white">Android Device</strong> over <strong className="text-white">HTTPS</strong>.</span>
+                <span>Use <strong className="text-white">Chrome, Edge, or Opera</strong> on an <strong className="text-white">Android Device</strong> over <strong className="text-white">HTTPS</strong>.</span>
               )}
             </div>
             <div className="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
