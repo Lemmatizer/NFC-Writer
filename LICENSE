@@ -13,8 +13,8 @@ documentation, and compiled binaries contained within this repository.
 (https://github.com/Lemmatizer).
 
 "Authorized Domains" refers exclusively to:
-  - nfc.aiue.se
-  - www.nfc.aiue.se
+  - nfc.cnatc.net
+  - www.nfc.cnatc.net
   - any other domain for which the Copyright Holder has granted explicit, prior
     written permission.
 
@@ -45,7 +45,7 @@ without prior explicit written permission from the Copyright Holder:
   c. Branding & Trademarks: You may not use the project's logos, icons, or
      visual brand assets in any public fork or derivative work, nor use the
      "NFC Writer" name in a way that implies official affiliation with or
-     endorsement by nfc.aiue.se or the Copyright Holder. Any authorized public
+     endorsement by nfc.cnatc.net or the Copyright Holder. Any authorized public
      distribution must remove all primary brand assets and logos unless
      specified otherwise in writing by the Copyright Holder.
 

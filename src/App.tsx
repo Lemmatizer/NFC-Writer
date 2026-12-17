@@ -139,12 +139,20 @@ export default function App() {
       const target = hash || path;
       const validPages = ['home', 'read', 'write', 'templates', 'history', 'tools', 'settings', 'help', 'about', 'legal', 'documentation'];
       
+      const canonicalEl = document.querySelector('link[rel="canonical"]');
+      const ogUrlEl = document.querySelector('meta[property="og:url"]');
+
       if (validPages.includes(target)) {
         setCurrentPage(target);
         document.title = pageTitles[target] || 'NFC Writer — Contactless NDEF Suite';
+        const canonicalHref = target === 'home' ? 'https://nfc.cnatc.net/' : `https://nfc.cnatc.net/${target}`;
+        if (canonicalEl) canonicalEl.setAttribute('href', canonicalHref);
+        if (ogUrlEl) ogUrlEl.setAttribute('content', canonicalHref);
       } else if (!target || target === 'index.html') {
         setCurrentPage('home');
         document.title = pageTitles.home;
+        if (canonicalEl) canonicalEl.setAttribute('href', 'https://nfc.cnatc.net/');
+        if (ogUrlEl) ogUrlEl.setAttribute('content', 'https://nfc.cnatc.net/');
       } else {
         setCurrentPage('404');
         document.title = 'Page Not Found — NFC Writer';
@@ -339,24 +347,42 @@ export default function App() {
     setSelectedPreset(null);
   };
 
-  // Check if current hosting domain is authorized
-  const [domainAuthorized, setDomainAuthorized] = useState<boolean>(true);
+  // Check if current hosting domain is authorized (official domains + local non-public development per LICENSE)
+  const isAuthorizedHost = (hostname: string): boolean => {
+    const host = hostname.toLowerCase().replace(/\.$/, '');
+    if (host === 'nfc.cnatc.net' || host === 'www.nfc.cnatc.net') {
+      return true;
+    }
+    // Local & private non-public hosts permitted under LICENSE Section 2
+    if (
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '::1' ||
+      host === '[::1]' ||
+      host === '0.0.0.0' ||
+      host.endsWith('.local') ||
+      /^10\.\d{1,3}\.\d{1,3}\.\d{1,3}$/.test(host) ||
+      /^192\.168\.\d{1,3}\.\d{1,3}$/.test(host) ||
+      /^172\.(1[6-9]|2\d|3[0-1])\.\d{1,3}\.\d{1,3}$/.test(host)
+    ) {
+      return true;
+    }
+    return false;
+  };
+
+  const [domainAuthorized] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return true;
+    return isAuthorizedHost(window.location.hostname);
+  });
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const hostname = window.location.hostname.toLowerCase();
+      const hostname = window.location.hostname.toLowerCase().replace(/\.$/, '');
 
       // Canonical redirect: route www subdomain to root domain so storage and PWA cache are unified
-      if (hostname === 'www.nfc.aiue.se') {
-        window.location.replace(`https://nfc.aiue.se${window.location.pathname}${window.location.search}${window.location.hash}`);
-        return;
+      if (hostname === 'www.nfc.cnatc.net') {
+        window.location.replace(`https://nfc.cnatc.net${window.location.pathname}${window.location.search}${window.location.hash}`);
       }
-
-      const isOfficialDomain = 
-        hostname === 'nfc.aiue.se' || 
-        hostname === 'www.nfc.aiue.se';
-
-      setDomainAuthorized(isOfficialDomain);
     }
   }, []);
 
@@ -388,13 +414,13 @@ export default function App() {
 
           <div className="space-y-3 pt-2">
             <a
-              href="https://nfc.aiue.se/"
+              href="https://nfc.cnatc.net/"
               className="block w-full py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs rounded-xl shadow-lg shadow-blue-500/10 hover:shadow-blue-500/20 transition-all text-center"
             >
               Access Official Suite
             </a>
             <div className="text-[10px] text-gray-500 leading-normal">
-              Only authentic builds served via <a href="https://nfc.aiue.se" target="_blank" rel="noreferrer" className="font-semibold text-gray-400 font-mono hover:underline">nfc.aiue.se</a> or <a href="https://www.nfc.aiue.se" target="_blank" rel="noreferrer" className="font-semibold text-gray-400 font-mono hover:underline">www.nfc.aiue.se</a> are cryptographically trusted to compile contactless records.
+              Only authentic builds served via <a href="https://nfc.cnatc.net" target="_blank" rel="noreferrer" className="font-semibold text-gray-400 font-mono hover:underline">nfc.cnatc.net</a> or <a href="https://www.nfc.cnatc.net" target="_blank" rel="noreferrer" className="font-semibold text-gray-400 font-mono hover:underline">www.nfc.cnatc.net</a> are cryptographically trusted to compile contactless records.
             </div>
           </div>
         </div>
@@ -454,7 +480,7 @@ export default function App() {
               </div>
               <div className="text-left">
                 <div className="font-bold leading-none text-sm">NFC Writer</div>
-                <span className="text-[10px] text-gray-500 font-semibold font-mono tracking-wide mt-0.5 block">SUITE v1.1.21</span>
+                <span className="text-[10px] text-gray-500 font-semibold font-mono tracking-wide mt-0.5 block">SUITE v1.1.22</span>
               </div>
             </button>
           </div>
@@ -632,10 +658,10 @@ export default function App() {
         {/* Unified Frame Footer */}
         <footer className="pt-12 pb-4 border-t border-gray-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-gray-500">
           <div>
-            &copy; 2026 NFC Writer. Hosted at: <a href="https://nfc.aiue.se/" target="_blank" rel="noreferrer" className="text-gray-400 hover:text-blue-400 font-mono">https://nfc.aiue.se/</a>
+            &copy; 2026 NFC Writer. Hosted at: <a href="https://nfc.cnatc.net/" target="_blank" rel="noreferrer" className="text-gray-400 hover:text-blue-400 font-mono">https://nfc.cnatc.net/</a>
           </div>
           <div className="flex items-center gap-3">
-            <span>Version v1.1.21 (Production)</span>
+            <span>Version v1.1.22 (Production)</span>
             <span>•</span>
             <button type="button" onClick={() => handleNavigate('legal')} className="hover:text-blue-400 cursor-pointer">Privacy & Terms</button>
           </div>

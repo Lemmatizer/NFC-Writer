@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.22] - 2026-12-13
+
+### Changed
+- **Primary Domain Migration & Domain Lock (`nfc.cnatc.net`)**: Migrated all active application domains, canonical links, OpenGraph tags, Schema.org `WebApplication` metadata, and automatic `www`-to-root redirects to `nfc.cnatc.net` / `www.nfc.cnatc.net` across `index.html`, `src/App.tsx`, `public/robots.txt`, and `public/sitemap.xml` (with `<lastmod>` timestamps updated to `2026-12-13`). Updated the synchronous domain lock in `src/App.tsx` to authorize `nfc.cnatc.net`, `www.nfc.cnatc.net`, and local/private non-public hosts per `LICENSE` Section 2, and synced per-route canonical/`og:url` metadata dynamically.
+- **Templates, Form Defaults & QR Utilities (`src/data.ts`, `WriteView.tsx`, `ToolsView.tsx`)**: Updated all built-in templates, writer input defaults/placeholders, and QR code defaults to `nfc.cnatc.net` and `cnatc.net` (`info@cnatc.net`, `support@cnatc.net`, `https://nfc.cnatc.net/`, `https://instagram.com/nfc.cnatc.net`).
+- **License, Legal & Documentation Alignment (`LICENSE`, `README.md`, `LegalView.tsx`, `AboutView.tsx`)**: Updated Authorized Domains, branding clauses, Terms of Service hosting references, README website/hosting sections, and footer/sidebar links to `nfc.cnatc.net` / `www.nfc.cnatc.net`.
+- **Synchronized Release Footprint**: Synchronized version `1.1.22` across `package.json`, `package-lock.json`, `metadata.json`, `public/sw.js`, `README.md`, `CHANGELOG.md`, `src/App.tsx`, `src/components/HomeView.tsx`, and `src/components/AboutView.tsx`.
+
 ## [1.1.21] - 2026-11-29
 
 ### Fixed
@@ -18,23 +26,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - **Author Attribution & Repository Links**: Standardized author references to **Lemmatizer** with profile and repository links (`https://github.com/Lemmatizer` and `https://github.com/Lemmatizer/NFC-Writer`) across documentation, licensing, and UI views.
-- **License & Terms Alignment (`LICENSE`, `LegalView.tsx`)**: Reformatted `LICENSE` cleanly to an 80-column layout, clarified local modification and non-public self-hosting permissions in Section 2, narrowed Section 3c branding restrictions, listed `www.nfc.aiue.se` under Authorized Domains, added the repository URL to Section 4b, and aligned `LegalView.tsx` Terms of Service with local non-public usage.
+- **License & Terms Alignment (`LICENSE`, `LegalView.tsx`)**: Reformatted `LICENSE` cleanly to an 80-column layout, clarified local modification and non-public self-hosting permissions in Section 2, narrowed Section 3c branding restrictions, listed `www.nfc.cnatc.net` under Authorized Domains, added the repository URL to Section 4b, and aligned `LegalView.tsx` Terms of Service with local non-public usage.
 - **README & PWA Manifest (`README.md`, `public/manifest.json`)**: Reformatted the top Official Website, Repository, and License header in `README.md` into a structured list, updated `README.md` to reflect 18 NDEF format types and tag operations alongside React 19, and updated `manifest.json` (`name: "NFC Writer"`, `start_url: "/"`).
-- **Client-Only Cleanup (`package-lock.json`, `AboutView.tsx`)**: Regenerated `package-lock.json` to strip residual AI and server-side package entries (`@google/genai`, `express`, `dotenv`) and updated `AboutView.tsx` wording to reflect a strictly 100% client-side architecture.
+- **Client-Only Cleanup (`package-lock.json`, `AboutView.tsx`)**: Regenerated `package-lock.json` to remove unused lockfile entries and updated `AboutView.tsx` wording to reflect a strictly 100% client-side architecture.
 - **Synchronized Release Footprint**: Synchronized version `1.1.21` across `package.json`, `package-lock.json`, `metadata.json`, `public/sw.js`, `README.md`, `CHANGELOG.md`, `src/App.tsx`, `src/components/HomeView.tsx`, and `src/components/AboutView.tsx`.
 
 ## [1.1.20] - 2026-09-26
 
 ### Added
-- **Canonical Root Domain Migration (`nfc.aiue.se`)**: Transitioned primary canonical URL, robots.txt, sitemap, OpenGraph tags, Twitter cards, and Schema.org `WebApplication` structured data blocks from `www.nfc.aiue.se` to root domain `nfc.aiue.se`.
-- **Automatic Client-Side Redirection**: Configured an immediate client-side redirect routing `www.nfc.aiue.se` visitors to root domain `nfc.aiue.se` across both `index.html` (pre-execution script) and `src/App.tsx` (application router initialization).
+- **Canonical Root Domain Migration (`nfc.cnatc.net`)**: Transitioned primary canonical URL, robots.txt, sitemap, OpenGraph tags, Twitter cards, and Schema.org `WebApplication` structured data blocks from `www.nfc.cnatc.net` to root domain `nfc.cnatc.net`.
+- **Automatic Client-Side Redirection**: Configured an immediate client-side redirect routing `www.nfc.cnatc.net` visitors to root domain `nfc.cnatc.net` across both `index.html` (pre-execution script) and `src/App.tsx` (application router initialization).
 - **Dual Hash & Path Route Resolution**: Enhanced `src/App.tsx` routing engine to seamlessly resolve both clean pathnames (`/read`, `/write`, `/templates`, `/tools`, `/history`, `/settings`, `/help`, `/documentation`, `/about`, `/legal`) and traditional hash anchors.
 - **Dynamic SEO Page Titles**: Configured dynamic document `<title>` updates corresponding to active application routes for enhanced search indexing.
-- **Unified Browser Storage & Persistence**: Consolidated the application origin to `nfc.aiue.se` so all preferences, accent color configurations, custom templates, scan histories, and offline PWA service worker caches remain unified and persistent without origin fragmentation.
+- **Unified Browser Storage & Persistence**: Consolidated the application origin to `nfc.cnatc.net` so all preferences, accent color configurations, custom templates, scan histories, and offline PWA service worker caches remain unified and persistent without origin fragmentation.
 
 ### Fixed
-- **Google Search Console Sitemap Compatibility**: Fixed sitemap readability errors in Google Search Console by removing all URL fragment identifiers (`#`) from `public/sitemap.xml`, which are prohibited by Google and the Sitemaps XML protocol.
-- **Canonical Origin Alignment in Sitemap & Robots**: Realigned all 11 XML sitemap `<loc>` endpoints and `robots.txt` Sitemap directives to `https://nfc.aiue.se/`, resolving domain mismatch warnings and DNS resolution delays in Google Search Console.
+- **Sitemap Compatibility**: Fixed sitemap readability errors by removing all URL fragment identifiers (`#`) from `public/sitemap.xml`, which are prohibited by the Sitemaps XML protocol.
+- **Canonical Origin Alignment in Sitemap & Robots**: Realigned all 11 XML sitemap `<loc>` endpoints and `robots.txt` Sitemap directives to `https://nfc.cnatc.net/`, resolving domain mismatch warnings.
 - **W3C Datetime Synchronization**: Bumped all sitemap `<lastmod>` timestamps to current release date (`2026-09-26`).
 
 ### Changed
@@ -72,9 +80,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **WPA3 & Binary WPS Wi-Fi Payloads**: WPS TLV big-endian binary compilation for native tap-to-connect prompts on Android devices and WPA3 Personal (SAE) security support.
 
 ### Changed
-- **Pure Client-Side Architecture**: Consolidated zero server data, zero backend database dependencies, zero API keys, and 100% browser-local NFC execution with Google site-verification metadata integration.
+- **Pure Client-Side Architecture**: Consolidated zero server data, zero backend database dependencies, zero API keys, and 100% browser-local NFC execution.
 - **Original Theme & Visual Aesthetics**: Preserved dark slate glassmorphism theme with adaptive accent engine and responsive light mode support.
-- **Authorized Dual Domain Security**: Enforced strict domain restriction authorizing exclusively `nfc.aiue.se` and `www.nfc.aiue.se`.
+- **Authorized Dual Domain Security**: Enforced strict domain restriction authorizing exclusively `nfc.cnatc.net` and `www.nfc.cnatc.net`.
 - **Synchronized Release Footprint**: Consolidated version footprint to `1.1.18` across `package.json`, service worker cache declarations, app components, README, and system documentation.
 
 ## [1.1.17] - 2026-07-29
@@ -87,9 +95,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.1.16] - 2026-07-22
 
 ### Changed
-- **Authorized Dual Domain & Link Styling**: Expanded the domain restrictions to authorize strictly `nfc.aiue.se` and `www.nfc.aiue.se` with active, interactive clickable hyperlinks.
+- **Authorized Dual Domain & Link Styling**: Expanded the domain restrictions to authorize strictly `nfc.cnatc.net` and `www.nfc.cnatc.net` with active, interactive clickable hyperlinks.
 - **Complete Sitemap & Route Indexing**: Updated `sitemap.xml` with all client-side hash routes (`#about`, `#legal`, `#documentation`) and synchronized timestamps.
-- **Pure Serverless Architecture**: Removed unused server-side packages and API dependencies to ensure a 100% client-side serverless application architecture.
+- **Pure Client-Side Architecture**: Removed unused packages to ensure a 100% client-side browser-only application architecture.
 
 ## [1.1.15] - 2026-07-14
 

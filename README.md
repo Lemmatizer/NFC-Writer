@@ -1,6 +1,6 @@
-# NFC Writer — Contactless NDEF Developer Suite Pro (v1.1.21)
+# NFC Writer — Contactless NDEF Developer Suite Pro (v1.1.22)
 
-- **Official Website:** [https://nfc.aiue.se/](https://nfc.aiue.se/)
+- **Official Website:** [https://nfc.cnatc.net/](https://nfc.cnatc.net/)
 - **Repository:** [Lemmatizer/NFC-Writer](https://github.com/Lemmatizer/NFC-Writer)
 - **License:** [Source-Available](./LICENSE)
 
@@ -8,7 +8,7 @@ NFC Writer is a production-grade, highly optimized Progressive Web Application (
 
 Built entirely client-side using **React 19**, **Vite**, and **Tailwind CSS v4**, the suite delivers near-instantaneous offline operations, responsive telemetry, and precise NDEF record compilation without transmitting user data to external servers.
 
-> **License & Usage Notice:** This repository is provided under a source-available, domain-restricted license. You are welcome to fork, examine, and run this code locally for personal, educational, or development purposes. Public deployment, hosting, or mirroring on domains other than `nfc.aiue.se` or `www.nfc.aiue.se` is restricted without explicit written permission. All forks and distributions must retain original author attributions and copyright notices.
+> **License & Usage Notice:** This repository is provided under a source-available, domain-restricted license. You are welcome to fork, examine, and run this code locally for personal, educational, or development purposes. Public deployment, hosting, or mirroring on domains other than `nfc.cnatc.net` or `www.nfc.cnatc.net` is restricted without explicit written permission. All forks and distributions must retain original author attributions and copyright notices.
 
 ---
 
@@ -76,7 +76,7 @@ npm run build
 npm run lint
 ```
 
-Upon executing `npm run build`, all compiled static assets, the web app manifest, icon sets, and the active service worker are generated inside the `/dist` directory. This directory is self-contained and ready for static hosting at [https://nfc.aiue.se/](https://nfc.aiue.se/).
+Upon executing `npm run build`, all compiled static assets, the web app manifest, icon sets, and the active service worker are generated inside the `/dist` directory. This directory is self-contained and ready for static hosting at [https://nfc.cnatc.net/](https://nfc.cnatc.net/).
 
 ---
 
@@ -96,5 +96,5 @@ This software is released under a proprietary **Source-Available & Domain-Restri
 
 - **Copyright:** Copyright (c) 2026 Lemmatizer. All rights reserved.
 - **Viewing and Local Use:** You are free to view, download, fork, and run the source code locally for personal, educational, or evaluation purposes.
-- **Hosting Restriction:** Public hosting, deployment, or mirroring of this application on any public domain other than `nfc.aiue.se` or `www.nfc.aiue.se` is prohibited unless prior explicit written permission is granted by the copyright holder.
+- **Hosting Restriction:** Public hosting, deployment, or mirroring of this application on any public domain other than `nfc.cnatc.net` or `www.nfc.cnatc.net` is prohibited unless prior explicit written permission is granted by the copyright holder.
 - **Attribution:** Any fork, permitted distribution, or derivative work must preserve all copyright notices, author attributions, and direct links back to the original author [**Lemmatizer on GitHub**](https://github.com/Lemmatizer).

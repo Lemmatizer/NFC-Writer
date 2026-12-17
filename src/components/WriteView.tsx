@@ -52,10 +52,10 @@ export default function WriteView({
   // Single inputs state
   const [textVal, setTextVal] = useState('Hello from NFC Writer!');
   const [urlPrefix, setUrlPrefix] = useState('https://');
-  const [urlVal, setUrlVal] = useState('nfc.aiue.se');
+  const [urlVal, setUrlVal] = useState('nfc.cnatc.net');
   const [phoneVal, setPhoneVal] = useState('+15550192834');
   
-  const [emailTo, setEmailTo] = useState('info@aiue.se');
+  const [emailTo, setEmailTo] = useState('info@cnatc.net');
   const [emailSub, setEmailSub] = useState('Hello NFC');
   const [emailBody, setEmailBody] = useState('Sent via NFC tag!');
   
@@ -66,7 +66,7 @@ export default function WriteView({
   const [vcardOrg, setVcardOrg] = useState('Contactless Labs');
   const [vcardPhone, setVcardPhone] = useState('+1 (555) 012-3456');
   const [vcardEmail, setVcardEmail] = useState('robert@contactless.example.com');
-  const [vcardUrl, setVcardUrl] = useState('https://nfc.aiue.se');
+  const [vcardUrl, setVcardUrl] = useState('https://nfc.cnatc.net');
   const [vcardAddress, setVcardAddress] = useState('100 Silicon Blvd, CA');
 
   const [wifiSsid, setWifiSsid] = useState('NFC_High_Speed');
@@ -905,7 +905,7 @@ export default function WriteView({
                       type="email"
                       value={emailTo}
                       onChange={(e) => setEmailTo(e.target.value)}
-                      placeholder="support@aiue.se"
+                      placeholder="support@cnatc.net"
                       className="w-full px-3 py-2 text-xs glass-input rounded-lg text-gray-200 font-mono"
                     />
                   </div>

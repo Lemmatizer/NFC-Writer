@@ -47,7 +47,7 @@ export const BUILT_IN_TEMPLATES: NFCTemplate[] = [
       vcardOrg: 'NFC Tech Solutions',
       vcardPhone: '+1 (555) 019-2834',
       vcardEmail: 'alex.mercer@nfctech.example.com',
-      vcardUrl: 'https://nfc.aiue.se/bio/alex',
+      vcardUrl: 'https://nfc.cnatc.net/bio/alex',
       vcardAddress: '742 Evergreen Terrace, Springfield',
     },
     isBuiltIn: true,
@@ -75,7 +75,7 @@ export const BUILT_IN_TEMPLATES: NFCTemplate[] = [
     type: 'url',
     category: 'Web Links',
     payload: {
-      url: 'https://nfc.aiue.se/',
+      url: 'https://nfc.cnatc.net/',
     },
     isBuiltIn: true,
     createdAt: Date.now(),
@@ -99,7 +99,7 @@ export const BUILT_IN_TEMPLATES: NFCTemplate[] = [
     type: 'email',
     category: 'Communications',
     payload: {
-      emailAddress: 'support@aiue.se',
+      emailAddress: 'support@cnatc.net',
       emailSubject: 'NFC Writer Feedback',
       emailBody: 'Hello NFC team, I am writing to share my feedback...',
     },
@@ -200,7 +200,7 @@ export const BUILT_IN_TEMPLATES: NFCTemplate[] = [
     type: 'url',
     category: 'Social & Media',
     payload: {
-      url: 'https://instagram.com/nfc.aiue.se',
+      url: 'https://instagram.com/nfc.cnatc.net',
     },
     isBuiltIn: true,
     createdAt: Date.now(),

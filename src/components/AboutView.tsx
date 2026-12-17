@@ -28,7 +28,7 @@ export default function AboutView() {
             <h3 className="font-bold text-sm text-gray-200">Contactless Engineering Built Client-Side</h3>
             <div className="text-xs text-gray-400 leading-relaxed space-y-3 select-text">
               <p>
-                NFC Writer (v1.1.21) is a robust, 100% client-side Progressive Web Application designed for programming, scanning, parsing, and diagnosing high-frequency RFID/NFC chips. Built entirely in React and styled with a glassmorphism theme, this applet operates completely locally on your browser.
+                NFC Writer (v1.1.22) is a robust, 100% client-side Progressive Web Application designed for programming, scanning, parsing, and diagnosing high-frequency RFID/NFC chips. Built entirely in React and styled with a glassmorphism theme, this applet operates completely locally on your browser.
               </p>
               <p>
                 By avoiding backend databases, your personal Wi-Fi configurations, phone lines, coordinates, or vCard details are never uploaded or synced to external servers, guaranteeing maximum privacy and cryptographic security.
@@ -48,23 +48,21 @@ export default function AboutView() {
                 <History className="w-4 h-4 text-blue-400" />
                 <span>System Changelog History</span>
               </h3>
-              <span className="text-[10px] font-mono text-gray-500">Release: v1.1.21</span>
+              <span className="text-[10px] font-mono text-gray-500">Release: v1.1.22</span>
             </div>
 
             <div className="space-y-4 text-xs font-mono">
               {/* Latest Version (Always Visible) */}
               <div className="space-y-2 bg-blue-500/5 border border-blue-500/20 p-4 rounded-lg">
                 <div className="flex items-center gap-2 pb-1 border-b border-blue-500/10">
-                  <span className="font-bold text-xs text-blue-400 bg-blue-500/10 px-2.5 py-0.5 rounded border border-blue-500/30">v1.1.21</span>
-                  <span className="text-xs text-gray-200 font-bold uppercase">• Hardware Fixes, Real QR Generator, Docs &amp; License Polish</span>
+                  <span className="font-bold text-xs text-blue-400 bg-blue-500/10 px-2.5 py-0.5 rounded border border-blue-500/30">v1.1.22</span>
+                  <span className="text-xs text-gray-200 font-bold uppercase">• Domain Migration to nfc.cnatc.net</span>
                 </div>
                 <ul className="list-disc pl-5 text-gray-300 text-[11px] space-y-1.5 leading-relaxed pt-1">
-                  <li><strong>Scannable QR Code &amp; Chip Specs:</strong> Upgraded ToolsView to render genuine scannable QR codes via the qrcode library and aligned NTAG213 capacity specs (180 Bytes total / 144 Bytes writable) across ToolsView and HelpView.</li>
-                  <li><strong>Real Write Verification &amp; Calendar Fixes:</strong> Implemented best-effort Web NFC read-back verification, normalized RFC 5545 iCalendar timestamps, and preserved all text, Wi-Fi, local, and external fields in custom templates.</li>
-                  <li><strong>Memory, Haptics &amp; In-App Modals:</strong> Added Object URL revocation cleanup in ReadView, respected vibrationFeedback settings on reads and writes, and replaced browser alert/confirm prompts with in-app modals.</li>
-                  <li><strong>Browser Detection &amp; History Filters:</strong> Added Opera and Edge Android Web NFC support detection across diagnostics, HomeView, CompatibilityBanner, HelpView, ToolsView, ReadView, and WriteView, plus Format/Lock history filters and UI copy fixes.</li>
-                  <li><strong>Attribution, License &amp; Docs Alignment:</strong> Standardized attribution to Lemmatizer with GitHub links, reformatted LICENSE and README top metadata cleanly, updated tag-locking docs for makeReadOnly(), removed residual AI/server-side lockfile artifacts and wording, and aligned LegalView terms and sitemap timestamps.</li>
-                  <li><strong>Synchronized Release Footprint:</strong> Version synchronized to v1.1.21 across package.json, package-lock.json, metadata.json, service worker cache, manifest, README.md, CHANGELOG.md, and all UI views.</li>
+                  <li><strong>Primary Domain &amp; Lock Migration:</strong> Transitioned canonical URLs, dynamic per-route canonical/og:url tags, OpenGraph/Schema.org metadata, robots.txt, sitemap.xml (with updated lastmod timestamps), www-to-root redirects, and the synchronous domain lock (authorizing nfc.cnatc.net, www.nfc.cnatc.net, and local/private hosts per LICENSE) to nfc.cnatc.net.</li>
+                  <li><strong>Templates, Defaults &amp; QR Alignment:</strong> Updated built-in templates, WriteView default URLs/emails/placeholders, and ToolsView QR defaults to nfc.cnatc.net and cnatc.net.</li>
+                  <li><strong>License, Legal &amp; Docs Update:</strong> Updated LICENSE, LegalView Terms of Service, README.md, and UI links to nfc.cnatc.net.</li>
+                  <li><strong>Synchronized Release Footprint:</strong> Version synchronized to v1.1.22 across package.json, package-lock.json, metadata.json, service worker cache, README.md, CHANGELOG.md, and all UI views.</li>
                 </ul>
               </div>
 
@@ -76,7 +74,7 @@ export default function AboutView() {
               >
                 <div className="flex items-center gap-2">
                   <History className="w-3.5 h-3.5 text-blue-400" />
-                  <span className="font-semibold">{showOlder ? "Hide older versions" : "Show older version history (20 releases)"}</span>
+                  <span className="font-semibold">{showOlder ? "Hide older versions" : "Show older version history (21 releases)"}</span>
                 </div>
                 {showOlder ? <ChevronUp className="w-4 h-4 text-gray-400" /> : <ChevronDown className="w-4 h-4 text-gray-400" />}
               </button>
@@ -86,11 +84,25 @@ export default function AboutView() {
                 <div className="space-y-4 pt-2 border-t border-gray-800/60 transition-all">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-gray-300">v1.1.20</span>
-                      <span className="text-[10px] text-gray-400 font-bold uppercase">• Canonical Root Domain, GSC Sitemap, SEO Schema &amp; Refined Docs</span>
+                      <span className="font-bold text-gray-300">v1.1.21</span>
+                      <span className="text-[10px] text-gray-400 font-bold uppercase">• Hardware Fixes, Real QR Generator, Docs &amp; License Polish</span>
                     </div>
                     <ul className="list-disc pl-4 text-gray-400 text-[11px] space-y-0.5 leading-relaxed">
-                      <li>Shifted primary canonical URL and hosting baseline to root domain nfc.aiue.se with automatic www-to-root redirection.</li>
+                      <li>Upgraded ToolsView to render genuine scannable QR codes via the qrcode library and aligned NTAG213 capacity specs (180 Bytes total / 144 Bytes writable) across ToolsView and HelpView.</li>
+                      <li>Implemented best-effort Web NFC read-back verification, normalized RFC 5545 iCalendar timestamps, and preserved all text, Wi-Fi, local, and external fields in custom templates.</li>
+                      <li>Added Object URL revocation cleanup in ReadView, respected vibrationFeedback settings on reads and writes, and replaced browser alert/confirm prompts with in-app modals.</li>
+                      <li>Added Opera and Edge Android Web NFC support detection across diagnostics, HomeView, CompatibilityBanner, HelpView, ToolsView, ReadView, and WriteView, plus Format/Lock history filters and UI copy fixes.</li>
+                      <li>Standardized attribution to Lemmatizer with GitHub links, reformatted LICENSE and README top metadata cleanly, updated tag-locking docs for makeReadOnly(), cleaned up unused lockfile artifacts, and aligned LegalView terms and sitemap timestamps.</li>
+                    </ul>
+                  </div>
+
+                  <div className="space-y-1 border-t border-gray-800/40 pt-3">
+                    <div className="flex items-center gap-2">
+                      <span className="font-bold text-gray-300">v1.1.20</span>
+                      <span className="text-[10px] text-gray-400 font-bold uppercase">• Canonical Root Domain, Sitemap, SEO Schema &amp; Refined Docs</span>
+                    </div>
+                    <ul className="list-disc pl-4 text-gray-400 text-[11px] space-y-0.5 leading-relaxed">
+                      <li>Shifted primary canonical URL and hosting baseline to root domain nfc.cnatc.net with automatic www-to-root redirection.</li>
                       <li>Converted all sitemap endpoints to clean path routes without fragment identifiers (#) and aligned canonical directives in robots.txt.</li>
                       <li>Enhanced routing engine to resolve clean paths alongside hash routes with reactive document titles.</li>
                       <li>Consolidated local storage, scan histories, custom templates, and PWA caches under the unified root domain origin.</li>
@@ -119,7 +131,7 @@ export default function AboutView() {
                       <li>Zero server data, zero external database dependencies, zero API keys, and 100% browser-local execution.</li>
                       <li>Native W3C Web NFC scanner and encoder supporting 12 NDEF record types.</li>
                       <li>Spec-compliant binary WPS TLV compilation for native Android tap-to-connect prompts and WPA3 Personal (SAE) security support.</li>
-                      <li>Strict domain restriction authorizing exclusively nfc.aiue.se and www.nfc.aiue.se under Lemmatizer proprietary license.</li>
+                      <li>Strict domain restriction authorizing exclusively nfc.cnatc.net and www.nfc.cnatc.net under Lemmatizer proprietary license.</li>
                     </ul>
                   </div>
                   <div className="space-y-1">
@@ -140,7 +152,7 @@ export default function AboutView() {
                       <span className="text-[10px] text-gray-400 font-bold uppercase">• Authorized Dual Domain &amp; Link Styling</span>
                     </div>
                     <ul className="list-disc pl-4 text-gray-400 text-[11px] space-y-0.5 leading-relaxed">
-                      <li>Expanded domain restrictions to authorize strictly nfc.aiue.se and www.nfc.aiue.se with active, interactive hyperlinks.</li>
+                      <li>Expanded domain restrictions to authorize strictly nfc.cnatc.net and www.nfc.cnatc.net with active, interactive hyperlinks.</li>
                       <li>Updated sitemap.xml with all client-side hash routes (#about, #legal, #documentation) and synchronized timestamps.</li>
                       <li>Cleaned up build dependencies and verified 100% client-side serverless application architecture.</li>
                     </ul>
@@ -331,7 +343,7 @@ export default function AboutView() {
           <div className="glass-panel rounded-xl p-5 space-y-1 flex items-center justify-center text-center flex-col text-xs text-gray-500 py-6">
             <Heart className="w-6 h-6 text-red-500 animate-pulse mb-1" />
             <div>Designed and structured for:</div>
-            <a href="https://nfc.aiue.se/" target="_blank" rel="noreferrer" className="text-blue-400 font-semibold hover:underline mt-0.5 font-mono">nfc.aiue.se</a>
+            <a href="https://nfc.cnatc.net/" target="_blank" rel="noreferrer" className="text-blue-400 font-semibold hover:underline mt-0.5 font-mono">nfc.cnatc.net</a>
           </div>
         </div>
 

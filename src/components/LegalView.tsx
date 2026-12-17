@@ -84,7 +84,7 @@ export default function LegalView() {
             <p className="text-gray-300 font-semibold font-mono text-[10px]">Effective Date: July 4, 2026</p>
 
             <p>
-              Welcome to NFC Writer (hosted at nfc.aiue.se). By accessing or loading our Progressive Web App, you accept our service conditions:
+              Welcome to NFC Writer (hosted at nfc.cnatc.net). By accessing or loading our Progressive Web App, you accept our service conditions:
             </p>
 
             <div className="space-y-3">

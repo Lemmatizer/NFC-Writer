@@ -48,7 +48,7 @@ export default function ToolsView({ report, onRefreshDiagnostics, onShowToast }:
   const [wifiString, setWifiString] = useState('');
 
   // QR Converter State
-  const [qrInput, setQrInput] = useState('https://nfc.aiue.se/');
+  const [qrInput, setQrInput] = useState('https://nfc.cnatc.net/');
   const qrCanvasRef = useRef<HTMLCanvasElement>(null);
 
   // Dynamic feedback and download states
@@ -128,7 +128,7 @@ export default function ToolsView({ report, onRefreshDiagnostics, onShowToast }:
   useEffect(() => {
     const canvas = qrCanvasRef.current;
     if (!canvas) return;
-    const targetText = qrInput.trim() || 'https://nfc.aiue.se/';
+    const targetText = qrInput.trim() || 'https://nfc.cnatc.net/';
 
     QRCode.toCanvas(
       canvas,
